@@ -9,6 +9,9 @@ const projects = []
 
 //dodati checklist
 
+
+
+
 let pero = newTodo("Oprati zube", 'Cetkicom za zube', "02.12.2019", 'max');
 
 

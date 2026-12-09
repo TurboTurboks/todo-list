@@ -22,9 +22,17 @@ li{
 }
 
 #tasks-bar {
+ 
   background-color: #14213D;
   grid-column: span 4;
   
+}
+
+#tasks{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 30px;
+  margin: 30px;
 }
 h2{
   color: #FFF4DC;
@@ -48,6 +56,23 @@ h1{
   color: #FFF4DC;
 }
 
+.todo-item{
+  background-color: #E8A33D;
+  padding: 20px;
+  
+}
+.title{
+
+}
+.description{
+
+}
+.dueDate{
+
+}
+.priorityLevel{
+
+}
 
 /* 
 
