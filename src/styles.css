@@ -1,4 +1,57 @@
 /* src/styles.css */
 body {
-  background-color: rebeccapurple;
+  margin: 0px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  min-height: 100vh;
 }
+
+#side-bar {
+  grid-column: 1 / 2;
+  background-color: #E8A33D;
+}
+
+li{
+  color: #FFF4DC;
+
+  list-style-type: none; /* Removes the bullets */
+  padding-left: 0;       /* Removes default left indentation */
+  margin: 0;   
+  
+  font-size: 30px;
+}
+
+#tasks-bar {
+  background-color: #14213D;
+  grid-column: span 4;
+  
+}
+h2{
+  color: #FFF4DC;
+  padding-left: 20px;
+  font-size: 25px;
+  
+  margin: 10px;
+  padding: 10px;
+  border: #FFF4DC 2px solid;
+}
+
+h3{
+  color: #FFF4DC;
+  padding-left: 20px;
+  font-size: 22px;
+}
+h1{
+  margin-top: 0px;
+  background-color: #18377a;
+  padding: 20px;
+  color: #FFF4DC;
+}
+
+
+/* 
+
+kad je selektovano
+background-color: #614419;
+
+*/
