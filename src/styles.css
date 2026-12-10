@@ -54,6 +54,14 @@ button {
 
 }
 
+#projectButton {
+  border: none;
+}
+#removeProjet{
+  color: red;
+  border:red 2px solid;
+}
+
 h1 {
   margin-top: 0px;
   background-color: #18377a;
@@ -61,10 +69,15 @@ h1 {
   color: #FFF4DC;
 }
 
-.todo-item {
+.todo-item,
+.add-todo-item {
   background-color: #E8A33D;
   padding: 20px;
 
+}
+
+#create-todo {
+  height: 100px;
 }
 
 .title {}

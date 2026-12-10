@@ -11,9 +11,17 @@
 
 <body>
   <div id="side-bar">
-    <button>All projects</button>
-    <ul>
-    </ul>
+    <button id="all-projects">All projects</button>
+    <div id="project"><button id="projectButton">Test project 1</button>
+      <button id="removeProjet">X</button>
+    </div>
+    <div id="project"><button id="projectButton">Test project 2</button>
+      <button id="removeProjet">X</button>
+    </div>
+    <div id="project"><button id="projectButton">Test project 3</button>
+      <button id="removeProjet">X</button>
+    </div>
+
     <button id="create_project">+ Create Project</button>
   </div>
 
@@ -38,20 +46,11 @@
         <div class="dueDate">02.12.2019</div>
         <div class="priorityLevel">2</div>
       </div>
-      <div class="todo-item">
-        <div class="title">Oprati zube</div>
-        <div class="description">Cetkicom za zube</div>
-        <div class="dueDate">02.12.2019</div>
-        <div class="priorityLevel">2</div>
-      </div>
-      <div class="todo-item">
-        <div class="title">Oprati zube</div>
-        <div class="description">Cetkicom za zube</div>
-        <div class="dueDate">02.12.2019</div>
-        <div class="priorityLevel">2</div>
-      </div>
-      
-      
+
+      <button id="create-todo">Add Todo</button>
+
+
+
     </div>
 
   </div>
@@ -59,6 +58,17 @@
 <dialog id="new_project">
   <form method="dialog">
     <input type="text" id="name" placeholder="New Project">
+    <button value="cancel">Cancle</button>
+    <button value="ok">Confirm</button>
+  </form>
+</dialog>
+
+<dialog id="new_todo">
+  <form method="dialog">
+    <input type="text" id="title" placeholder="New Todo">
+    <input type="text" id="description" placeholder="Desc">
+    <input type="text" id="dueDate" placeholder="Date">
+    <input type="text" id="priorityLevel" placeholder="Level">
     <button value="cancel">Cancle</button>
     <button value="ok">Confirm</button>
   </form>
