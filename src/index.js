@@ -9,7 +9,6 @@ function selectProject(project) {
     container.querySelectorAll('div').forEach(div => div.remove());
     if (project == "all") {
         for (let item of todoList) {
-            console.log(item.projectCategory)
             appendTodo(item);
         }
     }
@@ -97,6 +96,8 @@ new_todo.addEventListener("close", () => {
     document.getElementById("dueDate").value = "";
     document.getElementById("priorityLevel").value = "";
     document.getElementById("projectCategory").value = "";
+
+    selectProject("all");
 })
 
 function newTodo(title, description, dueDate, priorityLevel, projectCategory) {
@@ -135,7 +136,6 @@ function appendTodo(todo) {
     newTodoDiv.append(newTodoDivprojectCategory);
 
     document.getElementById("create-todo").before(newTodoDiv);
-
 }
 
 todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "23.02.2023", "Middle", ""));

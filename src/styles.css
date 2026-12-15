@@ -69,24 +69,39 @@ h1 {
   color: #FFF4DC;
 }
 
-.todo-item,
-.add-todo-item {
-  background-color: #E8A33D;
-  padding: 20px;
 
-}
 
 #create-todo {
   height: 100px;
 }
 
-.title {}
 
-.description {}
+.todo-item {
+  background-color: #E8A33D;
+  padding: 20px;
+  border: 3px solid #FFF4DC;
+  color: #FFF4DC;
+  font-size: 20px;
+}
+.title {
+  font-size: 25px;
+  padding: 2px;
+}
 
-.dueDate {}
+.description {
+  border: 2px solid #FFF4DC;
+  
+  padding: 2px;
+  background-color: #a7762d;
+}
 
-.priorityLevel {}
+.dueDate {
+  padding: 2px;
+}
+
+.priorityLevel {
+  padding: 2px;
+}
 
 /* 
 
