@@ -4,11 +4,28 @@ import "./styles.css";
 //import { newProject } from './new_project.js';
 
 //ovdje ostaviti DOM kontroler a u drugi modul staviti kreiranje i vracanje newTodo
+function selectProject(project) {
+    const container = document.getElementById('tasks');
+    container.querySelectorAll('div').forEach(div => div.remove());
+    if (project == "all") {
+        for (let item of todoList) {
+            console.log(item.projectCategory)
+            appendTodo(item);
+        }
+    }
+    else {
+        for (let item of todoList) {
+            if (item.projectCategory == project) {
+                appendTodo(item);
+            }
+        }
+    }
+}
+
 
 document.getElementById("allProjectsButton").addEventListener("click", () => {
-    for (let item of todoList) {
-        appendTodo(item);
-    }
+    selectProject("all")
+
 });
 
 //Project
@@ -38,9 +55,7 @@ function appendProjects(nameValue) {
     new_list_item_button.innerText = nameValue;
     new_list_item_div.append(new_list_item_button);
     new_list_item_button.addEventListener("click", () => {
-        for (let item of todoList) {
-            appendTodo(item);
-        }
+        selectProject(nameValue)
     });
 
     const new_list_item_buttonRM = document.createElement("button");
@@ -71,19 +86,21 @@ new_todo.addEventListener("close", () => {
     let todoDescription = document.getElementById("description").value;
     let todoDueDate = document.getElementById("dueDate").value;
     let todoPriorityLevel = document.getElementById("priorityLevel").value;
+    let todoprojectCategory = document.getElementById("projectCategory").value;
 
     if (new_todo.returnValue === "ok" && todoTitle != "") {
-        todoList.push(newTodo(todoTitle, todoDescription, todoDueDate, todoPriorityLevel));
+        todoList.push(newTodo(todoTitle, todoDescription, todoDueDate, todoPriorityLevel, todoprojectCategory));
     }
 
     document.getElementById("title").value = "";
     document.getElementById("description").value = "";
     document.getElementById("dueDate").value = "";
     document.getElementById("priorityLevel").value = "";
+    document.getElementById("projectCategory").value = "";
 })
 
-function newTodo(title, description, dueDate, priorityLevel) {
-    return { title, description, dueDate, priorityLevel }
+function newTodo(title, description, dueDate, priorityLevel, projectCategory) {
+    return { title, description, dueDate, priorityLevel, projectCategory }
 }
 
 //logika ide za svaki todo koji je u tom projectu appendaj na listu
@@ -107,15 +124,24 @@ function appendTodo(todo) {
     newTodoDivpriorityLevel.classList = "priorityLevel";
     newTodoDivpriorityLevel.innerText = todo.priorityLevel;
 
+    const newTodoDivprojectCategory = document.createElement("div");
+    newTodoDivprojectCategory.classList = "projectCategory";
+    newTodoDivprojectCategory.innerText = todo.projectCategory;
+
     newTodoDiv.append(newTodoDivtitle);
     newTodoDiv.append(newTodoDivdescription);
     newTodoDiv.append(newTodoDivdueDate);
     newTodoDiv.append(newTodoDivpriorityLevel);
+    newTodoDiv.append(newTodoDivprojectCategory);
 
     document.getElementById("create-todo").before(newTodoDiv);
 
 }
 
+todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "23.02.2023", "Middle", ""));
+todoList.push(newTodo("Oprati Auto", "Neki polutestni opis", "16.6.2023", "High", ""));
+todoList.push(newTodo("Oprati Psa", "Neki sareni glupi opis", "22.9.2023", "Low", ""));
+selectProject("all");
 
 /* 
 <div class="todo-item">
