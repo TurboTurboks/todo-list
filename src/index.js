@@ -24,7 +24,6 @@ function selectProject(project) {
 
 document.getElementById("allProjectsButton").addEventListener("click", () => {
     selectProject("all")
-
 });
 
 //Project
@@ -42,6 +41,8 @@ new_project.addEventListener("close", () => {
     }
     document.getElementById("name").value = "";
 })
+
+
 
 
 //Dodati projekat novi, delete dugme
@@ -62,8 +63,35 @@ function appendProjects(nameValue) {
     new_list_item_buttonRM.innerText = "X";
     new_list_item_div.append(new_list_item_buttonRM);
     new_list_item_buttonRM.addEventListener("click", () => {
-        //izbrisati iz spiska
         //izbrisati sve todove sa tim projektom
+        for (let item of todoList) {
+            if (item.projectCategory == nameValue) {
+                const indexOfItem = todoList.indexOf(item);
+                if (indexOfItem !== -1) {
+                    console.log(indexOfItem);
+                    todoList.splice(indexOfItem, 1);
+                }
+            }
+
+
+        }
+        //izbrisati sa browsera
+        document.querySelectorAll(".todo-item").forEach(todoDiv => {
+            const category = todoDiv.querySelector(".projectCategory").innerText;
+            if (category === nameValue) {
+                todoDiv.remove();
+            }
+        });
+
+
+        //izbrisati iz spiska projekat
+        const indexProject = projects.indexOf(nameValue);
+        if (indexProject !== -1) {
+            projects.splice(indexProject, 1);
+
+        }
+
+
         new_list_item_buttonRM.parentElement.remove()
     });
 
@@ -74,9 +102,8 @@ function appendProjects(nameValue) {
     newOption.innerText = nameValue;
 
     document.getElementById("projectCategory").append(newOption);
-    
-};
 
+};
 
 
 
@@ -84,7 +111,7 @@ function appendProjects(nameValue) {
 
 //New Todo
 //dodati checklist
-const todoList = []
+let todoList = []
 const new_todo = document.getElementById("new_todo");
 document.getElementById("create-todo").addEventListener("click", () => {
     new_todo.showModal();
@@ -138,11 +165,25 @@ function appendTodo(todo) {
     newTodoDivprojectCategory.classList = "projectCategory";
     newTodoDivprojectCategory.innerText = todo.projectCategory;
 
+    const newTodoDivpDeleteButton = document.createElement("button");
+    newTodoDivpDeleteButton.classList = "deleteButton";
+    newTodoDivpDeleteButton.innerText = "Delete";
+
+    newTodoDivpDeleteButton.addEventListener("click", () => {
+        // pronadji todoList sa newTodoDivtitle.innerText
+        
+        newTodoDivpDeleteButton.parentElement.remove()
+
+
+    });
+
     newTodoDiv.append(newTodoDivtitle);
     newTodoDiv.append(newTodoDivdescription);
     newTodoDiv.append(newTodoDivdueDate);
     newTodoDiv.append(newTodoDivpriorityLevel);
     newTodoDiv.append(newTodoDivprojectCategory);
+    newTodoDiv.append(newTodoDivpDeleteButton);
+
 
     document.getElementById("create-todo").before(newTodoDiv);
 }
@@ -150,6 +191,9 @@ function appendTodo(todo) {
 todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "23.02.2023", "Middle", ""));
 todoList.push(newTodo("Oprati Auto", "Neki polutestni opis", "16.6.2023", "High", ""));
 todoList.push(newTodo("Oprati Psa", "Neki sareni glupi opis", "22.9.2023", "Low", ""));
+appendProjects("Testni projekat");
+todoList.push(newTodo("Zadatak SPec", "Spec opis zadatka", "22.9.2023", "High", "Testni projekat"));
+
 selectProject("all");
 
 /* 

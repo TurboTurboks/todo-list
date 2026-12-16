@@ -113,7 +113,7 @@ form {
 #title,
 #description,
 #dueDate, select {
-  
+
   padding: 10px;
   margin: 10px;
   border: #14213D 3px solid;
@@ -127,7 +127,11 @@ label {
   white-space: normal;
 }
 
-
+.deleteButton{
+  background-color: rgb(252, 59, 0);
+  padding: 5px;
+  margin: 5px 0px;
+}
 /* 
   form
     <input type="text" id="title" placeholder="New Todo">
