@@ -39,8 +39,10 @@
 <dialog id="new_todo">
   <form method="dialog">
     <input type="text" id="title" placeholder="New Todo">
-    <input type="text" id="description" placeholder="Desc">
-    <input type="text" id="dueDate" placeholder="Date">
+    <textarea id="description" placeholder="Description" rows="3" cols="40"></textarea>
+    
+     <label for="dueDate">Select Date:</label>
+  <input type="date" id="dueDate" name="dueDate" placeholder="Date" min="2026-12-16">
 
     <label for="priorityLevel">Choose priority:</label>
     <select name="priorityLevel" id="priorityLevel">
@@ -51,8 +53,11 @@
     </select>
 
 
+    <label for="projectCategory">Choose project:</label>
+    <select name="projectCategory" id="projectCategory">
+      <option value="">--Please choose project--</option>
+    </select>
 
-    <input type="text" id="projectCategory" placeholder="Project">
     <button value="cancel">Cancle</button>
     <button value="ok">Confirm</button>
   </form>

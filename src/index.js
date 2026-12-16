@@ -62,10 +62,19 @@ function appendProjects(nameValue) {
     new_list_item_buttonRM.innerText = "X";
     new_list_item_div.append(new_list_item_buttonRM);
     new_list_item_buttonRM.addEventListener("click", () => {
+        //izbrisati iz spiska
+        //izbrisati sve todove sa tim projektom
         new_list_item_buttonRM.parentElement.remove()
     });
 
+
     document.getElementById("all-projects").append(new_list_item_div);
+
+    const newOption = document.createElement("option");
+    newOption.innerText = nameValue;
+
+    document.getElementById("projectCategory").append(newOption);
+    
 };
 
 
