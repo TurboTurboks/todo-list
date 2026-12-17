@@ -1,7 +1,13 @@
-
+//CSS stilovi
 import "./styles.css";
+
+//Dodati novi ToDo na page (samo HTML i CSS izmjene)
+import { appendTodo } from './appendTodo.js';
+
 //import { newTodo } from './new_todo_item.js';
-//import { newProject } from './new_project.js';
+
+
+
 
 //ovdje ostaviti DOM kontroler a u drugi modul staviti kreiranje i vracanje newTodo
 function selectProject(project) {
@@ -141,61 +147,7 @@ function newTodo(title, description, dueDate, priorityLevel, projectCategory) {
 }
 
 //logika ide za svaki todo koji je u tom projectu appendaj na listu
-function appendTodo(todo) {
-    const newTodoDiv = document.createElement("div");
-    newTodoDiv.classList = "todo-item";
 
-    const newTodoDivtitle = document.createElement("div");
-    newTodoDivtitle.classList = "title";
-    newTodoDivtitle.innerText = todo.title;
-
-    const newTodoDivdescription = document.createElement("div");
-    newTodoDivdescription.classList = "description";
-    newTodoDivdescription.innerText = todo.description;
-
-    const newTodoDivdueDate = document.createElement("div");
-    newTodoDivdueDate.classList = "dueDate";
-    newTodoDivdueDate.innerText = todo.dueDate;
-
-    const newTodoDivpriorityLevel = document.createElement("div");
-    newTodoDivpriorityLevel.classList = "priorityLevel";
-    newTodoDivpriorityLevel.innerText = todo.priorityLevel;
-    if(todo.priorityLevel == "High"){
-        newTodoDivpriorityLevel.style.backgroundColor = "#e05353"
-    }
-    if(todo.priorityLevel == "Middle"){
-        newTodoDivpriorityLevel.style.backgroundColor = "#e0d753"
-    }
-    if(todo.priorityLevel == "Low"){
-        newTodoDivpriorityLevel.style.backgroundColor = "#53e05a"
-    }
-
-    const newTodoDivprojectCategory = document.createElement("div");
-    newTodoDivprojectCategory.classList = "projectCategory";
-    newTodoDivprojectCategory.innerText = todo.projectCategory;
-
-    const newTodoDivpDeleteButton = document.createElement("button");
-    newTodoDivpDeleteButton.classList = "deleteButton";
-    newTodoDivpDeleteButton.innerText = "Delete";
-
-    newTodoDivpDeleteButton.addEventListener("click", () => {
-        // pronadji todoList sa newTodoDivtitle.innerText
-        
-        newTodoDivpDeleteButton.parentElement.remove()
-
-
-    });
-
-    newTodoDiv.append(newTodoDivtitle);
-    newTodoDiv.append(newTodoDivdescription);
-    newTodoDiv.append(newTodoDivdueDate);
-    newTodoDiv.append(newTodoDivpriorityLevel);
-    newTodoDiv.append(newTodoDivprojectCategory);
-    newTodoDiv.append(newTodoDivpDeleteButton);
-
-
-    document.getElementById("create-todo").before(newTodoDiv);
-}
 
 todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "23.02.2023", "Middle", ""));
 todoList.push(newTodo("Oprati Auto", "Neki polutestni opis", "16.6.2023", "High", ""));
