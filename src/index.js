@@ -4,12 +4,10 @@ import "./styles.css";
 //Dodati novi ToDo na page (samo HTML i CSS izmjene)
 import { appendTodo } from './appendTodo.js';
 
-//import { newTodo } from './new_todo_item.js';
+//Dodati projekat novi na page (samo HTML i CSS izmjene)
+import { appendProjects } from './appendProjects.js';
 
 
-
-
-//ovdje ostaviti DOM kontroler a u drugi modul staviti kreiranje i vracanje newTodo
 function selectProject(project) {
     const container = document.getElementById('tasks');
     container.querySelectorAll('div').forEach(div => div.remove());
@@ -27,6 +25,34 @@ function selectProject(project) {
     }
 }
 
+function newTodo(title, description, dueDate, priorityLevel, projectCategory) {
+    return { title, description, dueDate, priorityLevel, projectCategory }
+}
+
+
+
+/*
+for (let item of todoList) {
+            if (item.projectCategory == nameValue) {
+                const indexOfItem = todoList.indexOf(item);
+                if (indexOfItem !== -1) {
+                    console.log(indexOfItem);
+                    todoList.splice(indexOfItem, 1);
+                }
+            }
+
+        }
+
+
+
+
+
+        const indexProject = projects.indexOf(nameValue);
+        if (indexProject !== -1) {
+            projects.splice(indexProject, 1);
+
+        }
+        */
 
 document.getElementById("allProjectsButton").addEventListener("click", () => {
     selectProject("all")
@@ -49,73 +75,7 @@ new_project.addEventListener("close", () => {
 })
 
 
-
-
-//Dodati projekat novi, delete dugme
-function appendProjects(nameValue) {
-    const new_list_item_div = document.createElement("div");
-    new_list_item_div.id = "project";
-
-    const new_list_item_button = document.createElement("button");
-    new_list_item_button.classList = "projectButton";
-    new_list_item_button.innerText = nameValue;
-    new_list_item_div.append(new_list_item_button);
-    new_list_item_button.addEventListener("click", () => {
-        selectProject(nameValue)
-    });
-
-    const new_list_item_buttonRM = document.createElement("button");
-    new_list_item_buttonRM.id = "removeProjet";
-    new_list_item_buttonRM.innerText = "X";
-    new_list_item_div.append(new_list_item_buttonRM);
-    new_list_item_buttonRM.addEventListener("click", () => {
-        //izbrisati sve todove sa tim projektom
-        for (let item of todoList) {
-            if (item.projectCategory == nameValue) {
-                const indexOfItem = todoList.indexOf(item);
-                if (indexOfItem !== -1) {
-                    console.log(indexOfItem);
-                    todoList.splice(indexOfItem, 1);
-                }
-            }
-
-
-        }
-        //izbrisati sa browsera
-        document.querySelectorAll(".todo-item").forEach(todoDiv => {
-            const category = todoDiv.querySelector(".projectCategory").innerText;
-            if (category === nameValue) {
-                todoDiv.remove();
-            }
-        });
-
-
-        //izbrisati iz spiska projekat
-        const indexProject = projects.indexOf(nameValue);
-        if (indexProject !== -1) {
-            projects.splice(indexProject, 1);
-
-        }
-
-
-        new_list_item_buttonRM.parentElement.remove()
-    });
-
-
-    document.getElementById("all-projects").append(new_list_item_div);
-
-    const newOption = document.createElement("option");
-    newOption.innerText = nameValue;
-
-    document.getElementById("projectCategory").append(newOption);
-
-};
-
-
-
-
-
-//New Todo
+//New Todo MODAL
 //dodati checklist
 let todoList = []
 const new_todo = document.getElementById("new_todo");
@@ -142,10 +102,20 @@ new_todo.addEventListener("close", () => {
     selectProject("all");
 })
 
-function newTodo(title, description, dueDate, priorityLevel, projectCategory) {
-    return { title, description, dueDate, priorityLevel, projectCategory }
-}
 
+
+
+
+
+
+
+
+//Globalno brisanje toDo itema u listi
+document.querySelectorAll(".deleteButton").forEach(button => {
+    button.addEventListener("click", () => {
+        console.log("tes");
+    })
+});
 //logika ide za svaki todo koji je u tom projectu appendaj na listu
 
 
