@@ -160,6 +160,15 @@ function appendTodo(todo) {
     const newTodoDivpriorityLevel = document.createElement("div");
     newTodoDivpriorityLevel.classList = "priorityLevel";
     newTodoDivpriorityLevel.innerText = todo.priorityLevel;
+    if(todo.priorityLevel == "High"){
+        newTodoDivpriorityLevel.style.backgroundColor = "#e05353"
+    }
+    if(todo.priorityLevel == "Middle"){
+        newTodoDivpriorityLevel.style.backgroundColor = "#e0d753"
+    }
+    if(todo.priorityLevel == "Low"){
+        newTodoDivpriorityLevel.style.backgroundColor = "#53e05a"
+    }
 
     const newTodoDivprojectCategory = document.createElement("div");
     newTodoDivprojectCategory.classList = "projectCategory";
