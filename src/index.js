@@ -57,8 +57,8 @@ function deleteProject(projectName) {
         projects.splice(indexProject, 1);
 
     }
-    for (let item of todoList){
-        if (item.projectCategory == projectName){
+    for (let item of todoList) {
+        if (item.projectCategory == projectName) {
             deleteToDo(item.title);
         }
     }
@@ -89,26 +89,48 @@ document.getElementById("create-todo").addEventListener("click", () => {
     new_todo.showModal();
 });
 new_todo.addEventListener("close", () => {
-    let todoTitle = document.getElementById("title").value;
-    let todoDescription = document.getElementById("description").value;
-    let todoDueDate = document.getElementById("dueDate").value;
-    let todoPriorityLevel = document.getElementById("priorityLevel").value;
-    let todoprojectCategory = document.getElementById("projectCategory").value;
 
-    if (new_todo.returnValue === "ok" && todoTitle != "") {
-        todoList.push(newTodo(todoTitle, todoDescription, todoDueDate, todoPriorityLevel, todoprojectCategory));
+    if (new_todo.returnValue === "ok" && document.getElementById("title").value != "") {
+
+        let makeItem = true;
+        for (let item of todoList) {
+            if (item.title == document.getElementById("title").value) {
+                alert("Duplikat po imenu!")
+                makeItem = false;
+            }
+        }
+        if (makeItem) {
+            let todoTitle = document.getElementById("title").value;
+            let todoDescription = document.getElementById("description").value;
+            let todoDueDate = document.getElementById("dueDate").value;
+            let todoPriorityLevel = document.getElementById("priorityLevel").value;
+            let todoprojectCategory = document.getElementById("projectCategory").value;
+
+
+            todoList.push(newTodo(todoTitle, todoDescription, todoDueDate, todoPriorityLevel, todoprojectCategory));
+
+            document.getElementById("title").value = "";
+            document.getElementById("description").value = "";
+            document.getElementById("dueDate").value = "";
+            document.getElementById("priorityLevel").value = "";
+            document.getElementById("projectCategory").value = "";
+
+        }
+    }
+    if (new_todo.returnValue === "cancel") {
+        document.getElementById("title").value = "";
+        document.getElementById("description").value = "";
+        document.getElementById("dueDate").value = "";
+        document.getElementById("priorityLevel").value = "";
+        document.getElementById("projectCategory").value = "";
     }
 
-    document.getElementById("title").value = "";
-    document.getElementById("description").value = "";
-    document.getElementById("dueDate").value = "";
-    document.getElementById("priorityLevel").value = "";
-    document.getElementById("projectCategory").value = "";
 
     selectProject("all");
-})
 
-//logika ide za svaki todo koji je u tom projectu appendaj na listu
+
+
+})
 
 
 todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "23.02.2023", "Middle", ""));
@@ -122,4 +144,3 @@ selectProject("all");
 
 
 //izbrisati iz iz opcija kreiranja novog toda projekat koji je obrisan, tacnije da nema projekta u ponudi kad se obrise
-//pretraga po titlu, da ne mogu dva ista taska sa istim imenom
