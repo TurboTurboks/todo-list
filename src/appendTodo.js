@@ -1,4 +1,4 @@
-export function appendTodo(todo) {
+export function appendTodo(todo, deleteToDo) {
     const newTodoDiv = document.createElement("div");
     newTodoDiv.classList = "todo-item";
 
@@ -37,9 +37,9 @@ export function appendTodo(todo) {
 
     newTodoDivpDeleteButton.addEventListener("click", () => {
         // pronadji todoList sa newTodoDivtitle.innerText
-        
+        deleteToDo(newTodoDivtitle.innerText);
         newTodoDivpDeleteButton.parentElement.remove()
-
+        
 
     });
 

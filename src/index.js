@@ -13,13 +13,13 @@ function selectProject(project) {
     container.querySelectorAll('div').forEach(div => div.remove());
     if (project == "all") {
         for (let item of todoList) {
-            appendTodo(item);
+            appendTodo(item, deleteToDo);
         }
     }
     else {
         for (let item of todoList) {
             if (item.projectCategory == project) {
-                appendTodo(item);
+                appendTodo(item, deleteToDo);
             }
         }
     }
@@ -29,34 +29,40 @@ function newTodo(title, description, dueDate, priorityLevel, projectCategory) {
     return { title, description, dueDate, priorityLevel, projectCategory }
 }
 
-
-
-/*
-for (let item of todoList) {
-            if (item.projectCategory == nameValue) {
-                const indexOfItem = todoList.indexOf(item);
-                if (indexOfItem !== -1) {
-                    console.log(indexOfItem);
-                    todoList.splice(indexOfItem, 1);
-                }
-            }
-
-        }
-
-
-
-
-
-        const indexProject = projects.indexOf(nameValue);
-        if (indexProject !== -1) {
-            projects.splice(indexProject, 1);
-
-        }
-        */
-
 document.getElementById("allProjectsButton").addEventListener("click", () => {
     selectProject("all")
 });
+
+
+
+
+//Funkcija za prisanje to do predmeta
+function deleteToDo(todoName) {
+    for (let item of todoList) {
+        if (item.title == todoName) {
+            const indexOfItem = todoList.indexOf(item);
+            if (indexOfItem !== -1) {
+                console.log(indexOfItem);
+                todoList.splice(indexOfItem, 1);
+            }
+        }
+    }
+}
+//
+
+//funkcija za brisanje projekta i njegovih todoova
+function deleteProject(projectName) {
+    const indexProject = projects.indexOf(projectName);
+    if (indexProject !== -1) {
+        projects.splice(indexProject, 1);
+
+    }
+    for (let item of todoList){
+        if (item.projectCategory == projectName){
+            deleteToDo(item.title);
+        }
+    }
+};
 
 //Project
 const projects = []
@@ -69,7 +75,7 @@ new_project.addEventListener("close", () => {
     let nameValue = document.getElementById("name").value;
     if (new_project.returnValue === "ok" && nameValue != "") {
         projects.push(nameValue);
-        appendProjects(nameValue);
+        appendProjects(nameValue, deleteProject, selectProject);
     }
     document.getElementById("name").value = "";
 })
@@ -102,38 +108,18 @@ new_todo.addEventListener("close", () => {
     selectProject("all");
 })
 
-
-
-
-
-
-
-
-
-//Globalno brisanje toDo itema u listi
-document.querySelectorAll(".deleteButton").forEach(button => {
-    button.addEventListener("click", () => {
-        console.log("tes");
-    })
-});
 //logika ide za svaki todo koji je u tom projectu appendaj na listu
 
 
 todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "23.02.2023", "Middle", ""));
 todoList.push(newTodo("Oprati Auto", "Neki polutestni opis", "16.6.2023", "High", ""));
 todoList.push(newTodo("Oprati Psa", "Neki sareni glupi opis", "22.9.2023", "Low", ""));
-appendProjects("Testni projekat");
+appendProjects("Testni projekat", deleteProject, selectProject);
+projects.push("Testni projekat");
 todoList.push(newTodo("Zadatak SPec", "Spec opis zadatka", "22.9.2023", "High", "Testni projekat"));
 
 selectProject("all");
 
-/* 
-<div class="todo-item">
-        <div class="title">Oprati zube</div>
-        <div class="description">Cetkicom za zube</div>
-        <div class="dueDate">02.12.2019</div>
-        <div class="priorityLevel">2</div>
-      </div>
 
-*/
-
+//izbrisati iz iz opcija kreiranja novog toda projekat koji je obrisan, tacnije da nema projekta u ponudi kad se obrise
+//pretraga po titlu, da ne mogu dva ista taska sa istim imenom

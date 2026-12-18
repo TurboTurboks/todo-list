@@ -1,5 +1,5 @@
 
-export function appendProjects(nameValue) {
+export function appendProjects(nameValue, deleteProject, selectProject) {
     const new_list_item_div = document.createElement("div");
     new_list_item_div.id = "project";
 
@@ -18,11 +18,8 @@ export function appendProjects(nameValue) {
     new_list_item_buttonRM.addEventListener("click", () => {
 
 
-        //OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
         //izbrisati sve todove sa tim projektom
-        //OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
-
-
+        
 
         //izbrisati sa browsera
         document.querySelectorAll(".todo-item").forEach(todoDiv => {
@@ -31,10 +28,10 @@ export function appendProjects(nameValue) {
                 todoDiv.remove();
             }
         });
-
-        //OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+        
         //izbrisati iz spiska projekat
-        //OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+        deleteProject(nameValue);
+
 
         new_list_item_buttonRM.parentElement.remove()
     });
