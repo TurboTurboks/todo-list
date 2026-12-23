@@ -5,7 +5,7 @@ export function appendTodo(todo, deleteToDo) {
     const newTodoDivtitle = document.createElement("div");
     newTodoDivtitle.classList = "title";
     newTodoDivtitle.innerText = todo.title;
-
+    
     const newTodoDivdescription = document.createElement("div");
     newTodoDivdescription.classList = "description";
     newTodoDivdescription.innerText = todo.description;
@@ -17,13 +17,13 @@ export function appendTodo(todo, deleteToDo) {
     const newTodoDivpriorityLevel = document.createElement("div");
     newTodoDivpriorityLevel.classList = "priorityLevel";
     newTodoDivpriorityLevel.innerText = todo.priorityLevel;
-    if(todo.priorityLevel == "High"){
+    if (todo.priorityLevel == "High") {
         newTodoDivpriorityLevel.style.backgroundColor = "#e05353"
     }
-    if(todo.priorityLevel == "Middle"){
+    if (todo.priorityLevel == "Middle") {
         newTodoDivpriorityLevel.style.backgroundColor = "#e0d753"
     }
-    if(todo.priorityLevel == "Low"){
+    if (todo.priorityLevel == "Low") {
         newTodoDivpriorityLevel.style.backgroundColor = "#53e05a"
     }
 
@@ -39,17 +39,16 @@ export function appendTodo(todo, deleteToDo) {
         // pronadji todoList sa newTodoDivtitle.innerText
         deleteToDo(newTodoDivtitle.innerText);
         newTodoDivpDeleteButton.parentElement.remove()
-        
+
 
     });
+    let elementList = [newTodoDivtitle, newTodoDivdescription, newTodoDivdueDate, newTodoDivpriorityLevel, newTodoDivprojectCategory, newTodoDivpDeleteButton]
 
-    newTodoDiv.append(newTodoDivtitle);
-    newTodoDiv.append(newTodoDivdescription);
-    newTodoDiv.append(newTodoDivdueDate);
-    newTodoDiv.append(newTodoDivpriorityLevel);
-    newTodoDiv.append(newTodoDivprojectCategory);
-    newTodoDiv.append(newTodoDivpDeleteButton);
-
-
+    for (let item of elementList){
+        if(item.innerText != ""){
+            newTodoDiv.append(item);
+        }
+    }
+   
     document.getElementById("create-todo").before(newTodoDiv);
 }

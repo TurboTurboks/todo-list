@@ -7,7 +7,7 @@ import { appendTodo } from './appendTodo.js';
 //Dodati projekat novi na page (samo HTML i CSS izmjene)
 import { appendProjects } from './appendProjects.js';
 
-
+//odaberi koji projekat da se prikazuje
 function selectProject(project) {
     const container = document.getElementById('tasks');
     container.querySelectorAll('div').forEach(div => div.remove());
@@ -64,6 +64,8 @@ function deleteProject(projectName) {
     }
 };
 
+
+
 //Project
 const projects = []
 //New Project
@@ -82,7 +84,7 @@ new_project.addEventListener("close", () => {
 
 
 //New Todo MODAL
-//dodati checklist
+
 let todoList = []
 const new_todo = document.getElementById("new_todo");
 document.getElementById("create-todo").addEventListener("click", () => {
@@ -124,17 +126,12 @@ new_todo.addEventListener("close", () => {
         document.getElementById("priorityLevel").value = "";
         document.getElementById("projectCategory").value = "";
     }
-
-
     selectProject("all");
-
-
-
 })
 
 
 todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "23.02.2023", "Middle", ""));
-todoList.push(newTodo("Oprati Auto", "Neki polutestni opis", "16.6.2023", "High", ""));
+todoList.push(newTodo("Oprati Auto", "Neki polutestni opis Neki polutestni opis Nekiopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis", "16.6.2023", "High", ""));
 todoList.push(newTodo("Oprati Psa", "Neki sareni glupi opis", "22.9.2023", "Low", ""));
 appendProjects("Testni projekat", deleteProject, selectProject);
 projects.push("Testni projekat");
@@ -143,4 +140,5 @@ todoList.push(newTodo("Zadatak SPec", "Spec opis zadatka", "22.9.2023", "High", 
 selectProject("all");
 
 
-//izbrisati iz iz opcija kreiranja novog toda projekat koji je obrisan, tacnije da nema projekta u ponudi kad se obrise
+//dodati checklist, da se todoovi mogu cekirati
+//
