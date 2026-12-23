@@ -5,10 +5,34 @@ export function appendTodo(todo, deleteToDo) {
     const newTodoDivtitle = document.createElement("div");
     newTodoDivtitle.classList = "title";
     newTodoDivtitle.innerText = todo.title;
-    
+
+
+
+
     const newTodoDivdescription = document.createElement("div");
     newTodoDivdescription.classList = "description";
-    newTodoDivdescription.innerText = todo.description;
+
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+
+    
+    summary.innerText = "Info";
+    details.innerText = todo.description;
+
+    const newParagraph = document.createElement("p");
+
+    details.append(summary);
+    details.append(newParagraph);
+    newTodoDivdescription.append(details)
+
+    /*
+    const expendButton = document.createElement("button");
+    expendButton.innerText = "+";
+    expendButton.id = "expand-button"
+    newTodoDivdescription.append(expendButton)
+*/
+
+
 
     const newTodoDivdueDate = document.createElement("div");
     newTodoDivdueDate.classList = "dueDate";
