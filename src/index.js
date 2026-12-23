@@ -83,8 +83,9 @@ new_project.addEventListener("close", () => {
 })
 
 
-//New Todo MODAL
 
+
+ 
 let todoList = []
 const new_todo = document.getElementById("new_todo");
 document.getElementById("create-todo").addEventListener("click", () => {

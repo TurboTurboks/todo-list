@@ -30,7 +30,6 @@ export function appendTodo(todo, deleteToDo) {
 
 
 
-
     const newTodoDivpriorityLevel = document.createElement("div");
     newTodoDivpriorityLevel.classList = "priorityLevel";
     newTodoDivpriorityLevel.innerText = todo.priorityLevel;
@@ -56,9 +55,12 @@ export function appendTodo(todo, deleteToDo) {
         // pronadji todoList sa newTodoDivtitle.innerText
         deleteToDo(newTodoDivtitle.innerText);
         newTodoDivpDeleteButton.parentElement.remove()
-
-
     });
+
+const editButton = document.createElement("button");
+editButton.classList = "editButton";
+editButton.innerText = "Edit"
+
     let elementList = [newTodoDivtitle, newTodoDivdescription, newTodoDivdueDate, newTodoDivpriorityLevel, newTodoDivprojectCategory, newTodoDivpDeleteButton]
 
     for (let item of elementList){
@@ -66,6 +68,6 @@ export function appendTodo(todo, deleteToDo) {
             newTodoDiv.append(item);
         }
     }
-   
+   newTodoDiv.append(editButton);
     document.getElementById("create-todo").before(newTodoDiv);
 }

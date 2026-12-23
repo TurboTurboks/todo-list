@@ -142,6 +142,10 @@ label {
   font-size: 20px;
   font-weight: 900;
 }
+
+.editButton{
+  background-color:#718022;
+}
 /* 
   form
     <input type="text" id="title" placeholder="New Todo">
