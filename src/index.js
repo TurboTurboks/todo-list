@@ -130,12 +130,12 @@ new_todo.addEventListener("close", () => {
 })
 
 
-todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "23.02.2023", "Middle", ""));
-todoList.push(newTodo("Oprati Auto", "Neki polutestni opis Neki polutestni opis Nekiopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis", "16.6.2023", "High", ""));
-todoList.push(newTodo("Oprati Psa", "Neki sareni glupi opis", "22.9.2023", "Low", ""));
+todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "2023-02-23", "Middle", ""));
+todoList.push(newTodo("Oprati Auto", "Neki polutestni opis Neki polutestni opis Nekiopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis", "2023-06-16", "High", ""));
+todoList.push(newTodo("Oprati Psa", "Neki sareni glupi opis", "2023-09-22", "Low", ""));
 appendProjects("Testni projekat", deleteProject, selectProject);
 projects.push("Testni projekat");
-todoList.push(newTodo("Zadatak SPec", "Spec opis zadatka", "22.9.2023", "High", "Testni projekat"));
+todoList.push(newTodo("Zadatak SPec", "Spec opis zadatka", "2023-09-22", "High", "Testni projekat"));
 
 selectProject("all");
 

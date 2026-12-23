@@ -1,3 +1,6 @@
+import { format, parseISO } from "date-fns";
+
+
 export function appendTodo(todo, deleteToDo) {
     const newTodoDiv = document.createElement("div");
     newTodoDiv.classList = "todo-item";
@@ -6,37 +9,27 @@ export function appendTodo(todo, deleteToDo) {
     newTodoDivtitle.classList = "title";
     newTodoDivtitle.innerText = todo.title;
 
-
-
-
     const newTodoDivdescription = document.createElement("div");
     newTodoDivdescription.classList = "description";
-
     const details = document.createElement("details");
     const summary = document.createElement("summary");
 
-    
     summary.innerText = "Info";
     details.innerText = todo.description;
 
-    const newParagraph = document.createElement("p");
-
     details.append(summary);
-    details.append(newParagraph);
     newTodoDivdescription.append(details)
 
-    /*
-    const expendButton = document.createElement("button");
-    expendButton.innerText = "+";
-    expendButton.id = "expand-button"
-    newTodoDivdescription.append(expendButton)
-*/
-
+   
 
 
     const newTodoDivdueDate = document.createElement("div");
     newTodoDivdueDate.classList = "dueDate";
-    newTodoDivdueDate.innerText = todo.dueDate;
+    const formatted = format(parseISO(todo.dueDate), "dd-MMM-yyyy", );
+    newTodoDivdueDate.innerText = formatted;
+
+
+
 
     const newTodoDivpriorityLevel = document.createElement("div");
     newTodoDivpriorityLevel.classList = "priorityLevel";
