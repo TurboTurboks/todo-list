@@ -33,10 +33,7 @@ document.getElementById("allProjectsButton").addEventListener("click", () => {
     selectProject("all")
 });
 
-
-
-
-//Funkcija za prisanje to do predmeta
+//Funkcija za brisanje todo predmeta
 function deleteToDo(todoName) {
     for (let item of todoList) {
         if (item.title == todoName) {
@@ -59,11 +56,8 @@ function deleteProject(projectName) {
     const indexProject = projects.indexOf(projectName);
     if (indexProject !== -1) {
         projects.splice(indexProject, 1);
-
     }
     todoList = todoList.filter(item => item.projectCategory !== projectName);
-
-    
 };
 
 
@@ -93,6 +87,14 @@ const new_todo = document.getElementById("new_todo");
 document.getElementById("create-todo").addEventListener("click", () => {
     new_todo.showModal();
 });
+
+let edit_buttons = document.querySelectorAll(".editButton");
+edit_buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        console.log("TEST");
+    });
+});
+
 new_todo.addEventListener("close", () => {
 
     if (new_todo.returnValue === "ok" && document.getElementById("title").value != "") {
