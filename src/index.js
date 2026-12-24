@@ -47,6 +47,10 @@ function deleteToDo(todoName) {
             }
         }
     }
+    console.log("Projekti")
+    console.log(projects)
+    console.log("Toddo lista")
+    console.log(todoList)
 }
 //
 
@@ -57,11 +61,9 @@ function deleteProject(projectName) {
         projects.splice(indexProject, 1);
 
     }
-    for (let item of todoList) {
-        if (item.projectCategory == projectName) {
-            deleteToDo(item.title);
-        }
-    }
+    todoList = todoList.filter(item => item.projectCategory !== projectName);
+
+    
 };
 
 

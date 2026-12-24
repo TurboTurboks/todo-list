@@ -16,23 +16,14 @@ export function appendTodo(todo, deleteToDo) {
 
     summary.innerText = "Info";
     details.innerText = todo.description;
-
     details.append(summary);
     newTodoDivdescription.append(details)
 
-   
-
-
     const newTodoDivdueDate = document.createElement("div");
     newTodoDivdueDate.classList = "dueDate";
-
     const date = parseISO(todo.dueDate)
     newTodoDivdueDate.innerText = isValid(date) ? format(date, "dd-MMM-yyyy") :  "";
     
-
-
-
-
     const newTodoDivpriorityLevel = document.createElement("div");
     newTodoDivpriorityLevel.classList = "priorityLevel";
     newTodoDivpriorityLevel.innerText = todo.priorityLevel;

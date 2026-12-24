@@ -23,7 +23,7 @@ export function appendProjects(nameValue, deleteProject, selectProject) {
 
         //izbrisati sa browsera
         document.querySelectorAll(".todo-item").forEach(todoDiv => {
-            const category = todoDiv.querySelector(".projectCategory").innerText;
+            const category = todoDiv.querySelector(".projectCategory")?.innerText;
             if (category === nameValue) {
                 todoDiv.remove();
             }
@@ -31,9 +31,8 @@ export function appendProjects(nameValue, deleteProject, selectProject) {
         
         //izbrisati iz spiska projekat
         deleteProject(nameValue);
-
-
         new_list_item_buttonRM.parentElement.remove()
+        
     });
 
     document.getElementById("all-projects").append(new_list_item_div);
