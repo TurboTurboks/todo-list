@@ -1,7 +1,7 @@
 import { format, parseISO, isValid } from "date-fns";
 
 
-export function appendTodo(todo, deleteToDo) {
+export function appendTodo(todo, deleteToDo, editToDo) {
     const newTodoDiv = document.createElement("div");
     newTodoDiv.classList = "todo-item";
 
@@ -22,8 +22,8 @@ export function appendTodo(todo, deleteToDo) {
     const newTodoDivdueDate = document.createElement("div");
     newTodoDivdueDate.classList = "dueDate";
     const date = parseISO(todo.dueDate)
-    newTodoDivdueDate.innerText = isValid(date) ? format(date, "dd-MMM-yyyy") :  "";
-    
+    newTodoDivdueDate.innerText = isValid(date) ? format(date, "dd-MMM-yyyy") : "";
+
     const newTodoDivpriorityLevel = document.createElement("div");
     newTodoDivpriorityLevel.classList = "priorityLevel";
     newTodoDivpriorityLevel.innerText = todo.priorityLevel;
@@ -51,21 +51,19 @@ export function appendTodo(todo, deleteToDo) {
         newTodoDivpDeleteButton.parentElement.remove()
     });
 
-    
+
     const newTodoDivpEditButton = document.createElement("button");
     newTodoDivpEditButton.classList = "editButton";
     newTodoDivpEditButton.innerText = "Edit";
 
     newTodoDivpEditButton.addEventListener("click", () => {
-        // pronadji todoList sa newTodoDivtitle.innerText
-        console.log("Hello")
-
+        editToDo(todo);
     });
-    
+
     let elementList = [newTodoDivtitle, newTodoDivdescription, newTodoDivdueDate, newTodoDivpriorityLevel, newTodoDivprojectCategory, newTodoDivpDeleteButton, newTodoDivpEditButton]
 
-    for (let item of elementList){
-        if(item.innerText != ""){
+    for (let item of elementList) {
+        if (item.innerText != "") {
             newTodoDiv.append(item);
         }
     }
