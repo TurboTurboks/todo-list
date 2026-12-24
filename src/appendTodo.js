@@ -1,4 +1,4 @@
-import { format, parseISO } from "date-fns";
+import { format, parseISO, isValid } from "date-fns";
 
 
 export function appendTodo(todo, deleteToDo) {
@@ -25,8 +25,11 @@ export function appendTodo(todo, deleteToDo) {
 
     const newTodoDivdueDate = document.createElement("div");
     newTodoDivdueDate.classList = "dueDate";
-    const formatted = format(parseISO(todo.dueDate), "dd-MMM-yyyy", );
-    newTodoDivdueDate.innerText = formatted;
+
+    const date = parseISO(todo.dueDate)
+    newTodoDivdueDate.innerText = isValid(date) ? format(date, "dd-MMM-yyyy") :  "";
+    
+
 
 
 
