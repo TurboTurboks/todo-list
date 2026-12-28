@@ -90,15 +90,6 @@ document.getElementById("create-todo").addEventListener("click", () => {
 });
 
 
-
-
-
-
-
-// edditing, mora da se uzme daj item u editingTodo
-//provjeriti duplikat, ako nije editing unutar pravljenaj novog
-// novi nema isto ime kao ostali
-
 new_todo.addEventListener("close", () => {
 
 
@@ -111,16 +102,24 @@ new_todo.addEventListener("close", () => {
             editingTodo.dueDate = document.getElementById("dueDate").value;
             editingTodo.priorityLevel = document.getElementById("priorityLevel").value;
             editingTodo.projectCategory = document.getElementById("projectCategory").value;
+
+            clear();
         }
         else {
+            let makeItem = true
             for (let item of todoList) {
                 if (item.title == document.getElementById("title").value) {
                     alert("Duplikat po imenu!");
-                } else {
-                    makeToDoItem();
+                    makeItem = false
+                    clear();
                 }
             }
+            if (makeItem) {
+                makeToDoItem();
+            }
         }
+    } else {
+        clear();
     }
 
     selectProject("all");
@@ -132,6 +131,7 @@ function editToDo(todo) {
 
 
     editingTodo = todo;
+    console.log(editingTodo)
     new_todo.showModal();
     document.getElementById("title").value = editingTodo.title;
     document.getElementById("description").value = editingTodo.description;
@@ -152,15 +152,17 @@ function makeToDoItem() {
 
     todoList.push(newTodo(todoTitle, todoDescription, todoDueDate, todoPriorityLevel, todoprojectCategory));
 
+    clear();
+};
+
+
+function clear() {
     document.getElementById("title").value = "";
     document.getElementById("description").value = "";
     document.getElementById("dueDate").value = "";
     document.getElementById("priorityLevel").value = "";
     document.getElementById("projectCategory").value = "";
-};
-
-
-
+}
 
 
 
@@ -183,4 +185,3 @@ selectProject("all");
 
 //dodati checklist, da se todoovi mogu cekirati
 // kada se edituje todo kaze da ima duplikat
-// 
