@@ -30,7 +30,7 @@ export function appendTodo(todo, deleteToDo, editToDo) {
     if (todo.priorityLevel == "High") {
         newTodoDivpriorityLevel.style.backgroundColor = "#e05353"
     }
-    if (todo.priorityLevel == "Middle") {
+    if (todo.priorityLevel == "Medium") {
         newTodoDivpriorityLevel.style.backgroundColor = "#e0d753"
     }
     if (todo.priorityLevel == "Low") {

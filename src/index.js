@@ -39,15 +39,11 @@ function deleteToDo(todoName) {
         if (item.title == todoName) {
             const indexOfItem = todoList.indexOf(item);
             if (indexOfItem !== -1) {
-                console.log(indexOfItem);
                 todoList.splice(indexOfItem, 1);
             }
         }
     }
-    console.log("Projekti")
-    console.log(projects)
-    console.log("Toddo lista")
-    console.log(todoList)
+  
 }
 //
 
@@ -104,6 +100,7 @@ new_todo.addEventListener("close", () => {
             editingTodo.projectCategory = document.getElementById("projectCategory").value;
 
             clear();
+            editingTodo = null;
         }
         else {
             let makeItem = true
@@ -116,6 +113,7 @@ new_todo.addEventListener("close", () => {
             }
             if (makeItem) {
                 makeToDoItem();
+                makeItem = false;
             }
         }
     } else {
@@ -131,7 +129,7 @@ function editToDo(todo) {
 
 
     editingTodo = todo;
-    console.log(editingTodo)
+    
     new_todo.showModal();
     document.getElementById("title").value = editingTodo.title;
     document.getElementById("description").value = editingTodo.description;
@@ -173,7 +171,7 @@ function clear() {
 
 
 
-todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "2026-02-23", "Middle", ""));
+todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "2026-02-23", "Medium", ""));
 todoList.push(newTodo("Oprati Auto", "Neki polutestni opis Neki polutestni opis Nekiopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis", "2026-06-16", "High", ""));
 todoList.push(newTodo("Oprati Psa", "Neki sareni glupi opis", "2026-09-22", "Low", ""));
 appendProjects("Testni projekat", deleteProject, selectProject);
@@ -184,4 +182,4 @@ selectProject("all");
 
 
 //dodati checklist, da se todoovi mogu cekirati
-// kada se edituje todo kaze da ima duplikat
+// testni projekat opciju izbaciti iz padajuceg menija kad pravim novi todo
