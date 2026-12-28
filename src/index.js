@@ -43,7 +43,7 @@ function deleteToDo(todoName) {
             }
         }
     }
-  
+
 }
 //
 
@@ -74,10 +74,6 @@ new_project.addEventListener("close", () => {
     document.getElementById("name").value = "";
 })
 
-
-
-
-
 let todoList = []
 let editingTodo = null;
 const new_todo = document.getElementById("new_todo");
@@ -88,37 +84,30 @@ document.getElementById("create-todo").addEventListener("click", () => {
 
 new_todo.addEventListener("close", () => {
 
-
     if (new_todo.returnValue === "ok" && document.getElementById("title").value != "") {
 
-
-        if (editingTodo !== null) {
-            editingTodo.title = document.getElementById("title").value;
-            editingTodo.description = document.getElementById("description").value;
-            editingTodo.dueDate = document.getElementById("dueDate").value;
-            editingTodo.priorityLevel = document.getElementById("priorityLevel").value;
-            editingTodo.projectCategory = document.getElementById("projectCategory").value;
-
-            clear();
-            editingTodo = null;
-        }
-        else {
-            let makeItem = true
-            for (let item of todoList) {
-                if (item.title == document.getElementById("title").value) {
-                    alert("Duplikat po imenu!");
-                    makeItem = false
-                    clear();
-                }
+        let nameDouble = true;
+        for (let item of todoList) {
+            if (item != editingTodo && item.title == document.getElementById("title").value) {
+                alert("Duplikat po imenu!");
+                nameDouble = false;
             }
-            if (makeItem) {
+        }
+        if (nameDouble) {
+            if (editingTodo != null) {
+                editingTodo.title = document.getElementById("title").value;
+                editingTodo.description = document.getElementById("description").value;
+                editingTodo.dueDate = document.getElementById("dueDate").value;
+                editingTodo.priorityLevel = document.getElementById("priorityLevel").value;
+                editingTodo.projectCategory = document.getElementById("projectCategory").value;
+            }
+            else {
                 makeToDoItem();
-                makeItem = false;
             }
         }
-    } else {
-        clear();
     }
+    clear();
+    editingTodo = null;
 
     selectProject("all");
 })
@@ -129,7 +118,7 @@ function editToDo(todo) {
 
 
     editingTodo = todo;
-    
+
     new_todo.showModal();
     document.getElementById("title").value = editingTodo.title;
     document.getElementById("description").value = editingTodo.description;
@@ -161,14 +150,6 @@ function clear() {
     document.getElementById("priorityLevel").value = "";
     document.getElementById("projectCategory").value = "";
 }
-
-
-
-
-
-
-
-
 
 
 todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "2026-02-23", "Medium", ""));
