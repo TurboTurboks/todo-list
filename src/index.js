@@ -153,11 +153,11 @@ function clear() {
 
 
 todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "2026-02-23", "Medium", "", false));
-todoList.push(newTodo("Oprati Auto", "Neki polutestni opis Neki polutestni opis Nekiopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis", "2026-06-16", "High", ""));
-todoList.push(newTodo("Oprati Psa", "Neki sareni glupi opis", "2026-09-22", "Low", ""));
+todoList.push(newTodo("Oprati Auto", "Neki polutestni opis Neki polutestni opis Nekiopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis", "2026-06-16", "High", "", false));
+todoList.push(newTodo("Oprati Psa", "Neki sareni glupi opis", "2026-09-22", "Low", "", false));
 appendProjects("Testni projekat", deleteProject, selectProject);
 projects.push("Testni projekat");
-todoList.push(newTodo("Zadatak SPec", "Spec opis zadatka", "2026-09-22", "High", "Testni projekat"));
+todoList.push(newTodo("Zadatak SPec", "Spec opis zadatka", "2026-09-22", "High", "Testni projekat", false));
 
 selectProject("all");
 

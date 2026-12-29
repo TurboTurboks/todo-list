@@ -5,26 +5,28 @@ export function appendTodo(todo, deleteToDo, editToDo) {
     const newTodoDiv = document.createElement("div");
     newTodoDiv.classList = "todo-item";
 
-    //tododic
+
+     const newTodoDivtitle = document.createElement("div");
+    newTodoDivtitle.classList = "title";
+    newTodoDivtitle.innerText = todo.title;
+
+    
+    //cekbox
     const newTodoDivCheck = document.createElement("input");
     newTodoDivCheck.classList = "input";
     newTodoDivCheck.type = "checkbox";
+    newTodoDivCheck.checked = todo.completed;
+    newTodoDivtitle.classList.toggle("completed", todo.completed)
 
     newTodoDivCheck.addEventListener("click", () => {
-        todo.completed = !todo.completed;
         console.log(todo.completed);
-        if(todo.completed){
-            newTodoDivtitle.style.textDecoration = "line-through";
-        } else{ newTodoDivtitle.style.textDecoration = "none";}
+        todo.completed = !todo.completed;
+        newTodoDivtitle.classList.toggle("completed", todo.completed)
+        //mozda na cijeli newTodoDiv
     });
-
-    newTodoDivCheck.checked = todo.completed;
     newTodoDiv.append(newTodoDivCheck);
-    //radna zona
 
-    const newTodoDivtitle = document.createElement("div");
-    newTodoDivtitle.classList = "title";
-    newTodoDivtitle.innerText = todo.title;
+   
 
     const newTodoDivdescription = document.createElement("div");
     newTodoDivdescription.classList = "description";

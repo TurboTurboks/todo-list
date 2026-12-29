@@ -163,12 +163,7 @@ label {
 .input:checked {
   accent-color: #18377a;
 }
+.completed{
+  text-decoration: line-through
+}
 
-
-
-/* 
-  
-kad je selektovano
-background-color: #614419;
-
-*/
