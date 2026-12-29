@@ -5,6 +5,13 @@ export function appendTodo(todo, deleteToDo, editToDo) {
     const newTodoDiv = document.createElement("div");
     newTodoDiv.classList = "todo-item";
 
+    //tododic
+    const newTodoDivCheck = document.createElement("input");
+    newTodoDivCheck.classList = "input";
+    newTodoDivCheck.type = "checkbox";
+    newTodoDiv.append(newTodoDivCheck);
+    //radna zona
+
     const newTodoDivtitle = document.createElement("div");
     newTodoDivtitle.classList = "title";
     newTodoDivtitle.innerText = todo.title;

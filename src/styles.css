@@ -148,6 +148,22 @@ label {
 }
 
 
+.input{
+
+  margin: 0;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #FFF4DC;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+
+}
+.input:checked {
+  accent-color: #18377a;
+}
+
 
 
 /* 
