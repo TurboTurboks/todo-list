@@ -9,6 +9,16 @@ export function appendTodo(todo, deleteToDo, editToDo) {
     const newTodoDivCheck = document.createElement("input");
     newTodoDivCheck.classList = "input";
     newTodoDivCheck.type = "checkbox";
+
+    newTodoDivCheck.addEventListener("click", () => {
+        todo.completed = !todo.completed;
+        console.log(todo.completed);
+        if(todo.completed){
+            newTodoDivtitle.style.textDecoration = "line-through";
+        } else{ newTodoDivtitle.style.textDecoration = "none";}
+    });
+
+    newTodoDivCheck.checked = todo.completed;
     newTodoDiv.append(newTodoDivCheck);
     //radna zona
 

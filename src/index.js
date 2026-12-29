@@ -25,8 +25,8 @@ function selectProject(project) {
     }
 }
 
-function newTodo(title, description, dueDate, priorityLevel, projectCategory) {
-    return { title, description, dueDate, priorityLevel, projectCategory }
+function newTodo(title, description, dueDate, priorityLevel, projectCategory, completed) {
+    return { title, description, dueDate, priorityLevel, projectCategory, completed }
 }
 
 document.getElementById("allProjectsButton").addEventListener("click", () => {
@@ -137,7 +137,7 @@ function makeToDoItem() {
     let todoprojectCategory = document.getElementById("projectCategory").value;
 
 
-    todoList.push(newTodo(todoTitle, todoDescription, todoDueDate, todoPriorityLevel, todoprojectCategory));
+    todoList.push(newTodo(todoTitle, todoDescription, todoDueDate, todoPriorityLevel, todoprojectCategory, false));
 
     clear();
 };
@@ -152,7 +152,7 @@ function clear() {
 }
 
 
-todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "2026-02-23", "Medium", ""));
+todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "2026-02-23", "Medium", "", false));
 todoList.push(newTodo("Oprati Auto", "Neki polutestni opis Neki polutestni opis Nekiopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis", "2026-06-16", "High", ""));
 todoList.push(newTodo("Oprati Psa", "Neki sareni glupi opis", "2026-09-22", "Low", ""));
 appendProjects("Testni projekat", deleteProject, selectProject);
