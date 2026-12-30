@@ -1,7 +1,7 @@
 import { format, parseISO, isValid } from "date-fns";
 
 
-export function appendTodo(todo, deleteToDo, editToDo) {
+export function appendTodo(todo, deleteToDo, editToDo, save) {
     const newTodoDiv = document.createElement("div");
     newTodoDiv.classList = "todo-item";
 
@@ -10,7 +10,7 @@ export function appendTodo(todo, deleteToDo, editToDo) {
     newTodoDivtitle.classList = "title";
     newTodoDivtitle.innerText = todo.title;
 
-    
+
     //cekbox
     const newTodoDivCheck = document.createElement("input");
     newTodoDivCheck.classList = "input";
@@ -23,6 +23,7 @@ export function appendTodo(todo, deleteToDo, editToDo) {
         todo.completed = !todo.completed;
         newTodoDivtitle.classList.toggle("completed", todo.completed)
         //mozda na cijeli newTodoDiv
+        save();
     });
     newTodoDiv.append(newTodoDivCheck);
 

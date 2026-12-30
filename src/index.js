@@ -13,13 +13,13 @@ function selectProject(project) {
     container.querySelectorAll('div').forEach(div => div.remove());
     if (project == "all") {
         for (let item of todoList) {
-            appendTodo(item, deleteToDo, editToDo);
+            appendTodo(item, deleteToDo, editToDo, save);
         }
     }
     else {
         for (let item of todoList) {
             if (item.projectCategory == project) {
-                appendTodo(item, deleteToDo, editToDo);
+                appendTodo(item, deleteToDo, editToDo, save);
             }
         }
     }
@@ -43,7 +43,7 @@ function deleteToDo(todoName) {
             }
         }
     }
-
+    save();
 }
 //
 
@@ -54,12 +54,13 @@ function deleteProject(projectName) {
         projects.splice(indexProject, 1);
     }
     todoList = todoList.filter(item => item.projectCategory !== projectName);
+    save();
 };
 
 
 
 //Project
-const projects = []
+let projects = []
 //New Project
 const new_project = document.getElementById("new_project");
 document.getElementById("create_project").addEventListener("click", () => {
@@ -72,6 +73,7 @@ new_project.addEventListener("close", () => {
         appendProjects(nameValue, deleteProject, selectProject);
     }
     document.getElementById("name").value = "";
+    save();
 })
 
 let todoList = []
@@ -100,6 +102,7 @@ new_todo.addEventListener("close", () => {
                 editingTodo.dueDate = document.getElementById("dueDate").value;
                 editingTodo.priorityLevel = document.getElementById("priorityLevel").value;
                 editingTodo.projectCategory = document.getElementById("projectCategory").value;
+      
             }
             else {
                 makeToDoItem();
@@ -110,6 +113,7 @@ new_todo.addEventListener("close", () => {
     editingTodo = null;
 
     selectProject("all");
+    save();
 })
 
 
@@ -140,6 +144,7 @@ function makeToDoItem() {
     todoList.push(newTodo(todoTitle, todoDescription, todoDueDate, todoPriorityLevel, todoprojectCategory, false));
 
     clear();
+
 };
 
 
@@ -152,14 +157,47 @@ function clear() {
 }
 
 
-todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "2026-02-23", "Medium", "", false));
-todoList.push(newTodo("Oprati Auto", "Neki polutestni opis Neki polutestni opis Nekiopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis", "2026-06-16", "High", "", false));
-todoList.push(newTodo("Oprati Psa", "Neki sareni glupi opis", "2026-09-22", "Low", "", false));
-appendProjects("Testni projekat", deleteProject, selectProject);
-projects.push("Testni projekat");
-todoList.push(newTodo("Zadatak SPec", "Spec opis zadatka", "2026-09-22", "High", "Testni projekat", false));
+const firstRun = localStorage.getItem("todoList") == null;
+
+setup();
+
+projects.forEach(element => {
+    appendProjects(element, deleteProject, selectProject)
+});
+
+if (firstRun){
+        todoList.push(newTodo("Oprati Kosu", "Neki testni opis", "2026-02-23", "Medium", "", false));
+        todoList.push(newTodo("Oprati Auto", "Neki polutestni opis Neki polutestni opis Nekiopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestniopis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis Neki polutestni opis", "2026-06-16", "High", "", false));
+        todoList.push(newTodo("Oprati Psa", "Neki sareni glupi opis", "2026-09-22", "Low", "", false));
+        appendProjects("Testni projekat", deleteProject, selectProject);
+        projects.push("Testni projekat");
+        todoList.push(newTodo("Zadatak SPec", "Spec opis zadatka", "2026-09-22", "High", "Testni projekat", false));
+    save();
+}
 
 selectProject("all");
+
+
+
+
+function save() {
+    localStorage.setItem("todoList", JSON.stringify(todoList));
+    localStorage.setItem("projects", JSON.stringify(projects));
+}
+
+
+function setup() {
+    const currentTodoList = localStorage.getItem("todoList");
+    if (currentTodoList !== null) {
+        todoList = JSON.parse(currentTodoList);
+    } 
+
+    const currentProjects = localStorage.getItem("projects");
+    if (currentProjects !== null) {
+        projects = JSON.parse(currentProjects);
+    } 
+}
+
 
 
 //dodati checklist, da se todoovi mogu cekirati
